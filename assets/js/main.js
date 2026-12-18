@@ -1,0 +1,9 @@
+﻿    // Substitua os valores de contato antes de publicar.
+    const contact = { whatsapp: '5521966617175', linkedin: 'https://www.linkedin.com/in/davi-alvarenga-342910234/' };
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+    document.querySelectorAll('[data-whatsapp]').forEach(link=>{if(!contact.whatsapp.includes('DDD'))link.href=`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Olá, Davi! Quero conversar sobre uma landing page para o meu negócio.')}`;else link.addEventListener('click',event=>{event.preventDefault();showToast('Adicione seu número do WhatsApp antes de publicar esta página.')})});
+    document.querySelectorAll('[data-linkedin]').forEach(link=>{if(!contact.linkedin.includes('SEU-PERFIL'))link.href=contact.linkedin;else link.addEventListener('click',event=>{event.preventDefault();showToast('Adicione o endereço do seu LinkedIn antes de publicar esta página.')})});
+    const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');menuToggle.addEventListener('click',()=>{const opened=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(opened));menuToggle.setAttribute('aria-label',opened?'Fechar menu':'Abrir menu')});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
